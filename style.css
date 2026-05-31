@@ -1,0 +1,1169 @@
+/* ============================================================
+   INVESTIGAÇÃO CRIMINAL — Feira Científica
+   Estilo: Mural Investigativo Real / Cinematográfico
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=Oswald:wght@300;400;600;700&display=swap');
+
+:root {
+  --bg-dark: #0a0a0a;
+  --bg-board: #1a1a18;
+  --cork: #2d2416;
+  --paper-old: #e8dcc8;
+  --paper-aged: #d4c4a0;
+  --paper-yellow: #f5e6a3;
+  --red-string: #c0392b;
+  --red-dark: #8b1a1a;
+  --ink-dark: #1a1008;
+  --ink-faded: #3d2b0a;
+  --stamp-red: #cc2200;
+  --gold: #b8960c;
+  --manila: #c4a55a;
+  --white-paper: #f0ebe0;
+  --shadow-deep: rgba(0,0,0,0.85);
+  --shadow-med: rgba(0,0,0,0.6);
+  --shadow-light: rgba(0,0,0,0.35);
+  --pin-metal: #8a8a8a;
+  --pin-shadow: rgba(0,0,0,0.7);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  min-height: 100vh;
+  background: var(--bg-dark);
+  font-family: 'Courier Prime', monospace;
+  overflow-x: hidden;
+  cursor: default;
+}
+
+/* ============================================================
+   TELA DE ENTRADA — MURAL INVESTIGATIVO
+   ============================================================ */
+
+#landing {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: #0d0c0a;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Textura do quadro de cortiça escura */
+.board-texture {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%, rgba(60,45,20,0.3) 0%, transparent 70%),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(0,0,0,0.03) 2px,
+      rgba(0,0,0,0.03) 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 3px,
+      rgba(255,255,255,0.01) 3px,
+      rgba(255,255,255,0.01) 6px
+    );
+  background-color: #111009;
+}
+
+/* Luz de interrogatório vindo de cima */
+.interrogation-light {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 800px;
+  height: 800px;
+  background: radial-gradient(
+    ellipse 40% 50% at 50% 0%,
+    rgba(255, 220, 140, 0.18) 0%,
+    rgba(255, 200, 80, 0.08) 30%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Sombras nas bordas — vinheta */
+.vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 100% 100% at 50% 50%,
+    transparent 30%,
+    rgba(0,0,0,0.6) 70%,
+    rgba(0,0,0,0.92) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Ruído de filme */
+.film-grain {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.04;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  background-size: 128px 128px;
+}
+
+/* Container do mural */
+.mural-container {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  z-index: 4;
+  overflow: hidden;
+}
+
+/* Canvas SVG para os fios vermelhos */
+#string-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* ============================================================
+   ELEMENTOS DO MURAL
+   ============================================================ */
+
+.mural-item {
+  position: absolute;
+  z-index: 10;
+  cursor: pointer;
+  transition: transform 0.25s ease, filter 0.25s ease;
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.mural-item:hover {
+  z-index: 50;
+  filter: brightness(1.15) drop-shadow(0 12px 30px rgba(0,0,0,0.9));
+}
+
+/* ============================================================
+   FOTOGRAFIAS POLAROID
+   ============================================================ */
+
+.polaroid {
+  background: #f5f0e8;
+  padding: 10px 10px 32px 10px;
+  box-shadow:
+    0 4px 8px rgba(0,0,0,0.5),
+    0 10px 30px rgba(0,0,0,0.4),
+    inset 0 1px 0 rgba(255,255,255,0.5);
+  position: relative;
+}
+
+.polaroid img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  display: block;
+  filter: grayscale(30%) contrast(1.1);
+}
+
+.polaroid-label {
+  position: absolute;
+  bottom: 6px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: 'Special Elite', cursive;
+  font-size: 10px;
+  color: #2a1a00;
+  letter-spacing: 1px;
+}
+
+/* Foto com rosto misterioso / desfocado */
+.photo-mystery {
+  width: 100px;
+  height: 100px;
+  background: #1a1a1a;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.photo-mystery::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, rgba(80,60,40,0.6), rgba(20,15,10,0.9));
+  filter: blur(8px);
+}
+
+.mystery-q {
+  position: absolute;
+  font-size: 48px;
+  color: var(--red-string);
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  text-shadow: 0 0 15px rgba(192,57,43,0.8);
+  z-index: 2;
+}
+
+/* ============================================================
+   FICHAS E DOCUMENTOS
+   ============================================================ */
+
+.document-card {
+  background: var(--paper-old);
+  padding: 16px;
+  position: relative;
+  box-shadow:
+    2px 4px 8px rgba(0,0,0,0.5),
+    5px 8px 25px rgba(0,0,0,0.4),
+    0 0 0 1px rgba(0,0,0,0.1);
+}
+
+.document-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 23px,
+    rgba(0,0,0,0.06) 23px,
+    rgba(0,0,0,0.06) 24px
+  );
+  pointer-events: none;
+}
+
+.doc-header {
+  font-family: 'Oswald', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--ink-faded);
+  border-bottom: 1px solid rgba(0,0,0,0.2);
+  padding-bottom: 6px;
+  margin-bottom: 8px;
+}
+
+.doc-title {
+  font-family: 'Special Elite', cursive;
+  font-size: 13px;
+  color: var(--ink-dark);
+  margin-bottom: 6px;
+  line-height: 1.3;
+}
+
+.doc-text {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  color: var(--ink-faded);
+  line-height: 1.6;
+}
+
+/* ============================================================
+   POST-ITS
+   ============================================================ */
+
+.postit {
+  background: var(--paper-yellow);
+  padding: 12px;
+  position: relative;
+  box-shadow:
+    2px 3px 8px rgba(0,0,0,0.4),
+    4px 6px 20px rgba(0,0,0,0.3);
+}
+
+.postit::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: rgba(0,0,0,0.08);
+}
+
+.postit-text {
+  font-family: 'Special Elite', cursive;
+  font-size: 11px;
+  color: #1a1008;
+  line-height: 1.5;
+}
+
+/* ============================================================
+   TACHINHAS
+   ============================================================ */
+
+.pin {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  z-index: 30;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+
+.pin-red {
+  background: radial-gradient(circle at 35% 30%, #ff4444, #8b1a1a);
+  box-shadow:
+    0 2px 6px rgba(0,0,0,0.7),
+    inset 0 1px 2px rgba(255,255,255,0.3),
+    0 0 0 1px rgba(0,0,0,0.4);
+}
+
+.pin-silver {
+  background: radial-gradient(circle at 35% 30%, #e0e0e0, #888);
+  box-shadow:
+    0 2px 6px rgba(0,0,0,0.7),
+    inset 0 1px 2px rgba(255,255,255,0.4),
+    0 0 0 1px rgba(0,0,0,0.4);
+}
+
+.pin-gold {
+  background: radial-gradient(circle at 35% 30%, #f0d060, #a07010);
+  box-shadow:
+    0 2px 6px rgba(0,0,0,0.7),
+    inset 0 1px 2px rgba(255,255,255,0.3),
+    0 0 0 1px rgba(0,0,0,0.4);
+}
+
+/* ============================================================
+   ETIQUETAS DE EVIDÊNCIA
+   ============================================================ */
+
+.evidence-tag {
+  background: #f0e8c8;
+  border: 1px solid #8a7040;
+  padding: 6px 10px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  color: #2a1a00;
+  position: relative;
+  box-shadow: 2px 3px 8px rgba(0,0,0,0.4);
+}
+
+.evidence-tag::before {
+  content: '⬡ EVIDÊNCIA';
+  display: block;
+  font-weight: 700;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: #c0392b;
+  margin-bottom: 3px;
+}
+
+/* ============================================================
+   CARIMBO CONFIDENCIAL
+   ============================================================ */
+
+.stamp {
+  display: inline-block;
+  border: 3px solid var(--stamp-red);
+  color: var(--stamp-red);
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  letter-spacing: 3px;
+  padding: 4px 10px;
+  transform: rotate(-15deg);
+  opacity: 0.85;
+  text-transform: uppercase;
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ============================================================
+   DOCUMENTO CENTRAL DE ABERTURA
+   ============================================================ */
+
+.central-document {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-1deg);
+  width: 340px;
+  background: #f2ead8;
+  padding: 32px 28px 40px;
+  box-shadow:
+    0 8px 30px rgba(0,0,0,0.7),
+    0 20px 60px rgba(0,0,0,0.5),
+    inset 0 0 0 1px rgba(0,0,0,0.1),
+    inset 2px 2px 4px rgba(255,255,255,0.4);
+  z-index: 20;
+  text-align: center;
+  border-top: 4px solid rgba(0,0,0,0.15);
+}
+
+.central-document .doc-eyebrow {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: #8a6a30;
+  margin-bottom: 16px;
+}
+
+.central-document h1 {
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 42px;
+  line-height: 1;
+  color: #0d0905;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  margin-bottom: 6px;
+}
+
+.central-document .subtitle {
+  font-family: 'Courier Prime', monospace;
+  font-size: 11px;
+  color: #5a4020;
+  letter-spacing: 1px;
+  margin-bottom: 24px;
+}
+
+.central-document .case-number {
+  font-family: 'Courier Prime', monospace;
+  font-size: 8px;
+  color: #8a6a30;
+  letter-spacing: 3px;
+  margin-top: 16px;
+}
+
+.stamp-confidencial {
+  position: absolute;
+  top: 18px;
+  right: 20px;
+  border: 2px solid #cc2200;
+  color: #cc2200;
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 2px;
+  padding: 3px 8px;
+  transform: rotate(8deg);
+  opacity: 0.9;
+}
+
+/* ============================================================
+   BOTÃO INICIAR INVESTIGAÇÃO
+   ============================================================ */
+
+.btn-iniciar {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: #0d0905;
+  color: #f0e8d0;
+  border: none;
+  font-family: 'Oswald', sans-serif;
+  font-size: 15px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 14px 28px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 4px 15px rgba(0,0,0,0.6),
+    inset 0 1px 0 rgba(255,255,255,0.05);
+}
+
+.btn-iniciar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.05) 0%, transparent 60%);
+}
+
+.btn-iniciar:hover {
+  background: #1a1108;
+  transform: translateY(-1px);
+  box-shadow:
+    0 8px 25px rgba(0,0,0,0.7),
+    0 0 0 1px rgba(192,57,43,0.4);
+  color: #fff5d8;
+}
+
+.btn-iniciar:active {
+  transform: translateY(0);
+}
+
+.btn-icon {
+  font-size: 18px;
+}
+
+/* ============================================================
+   RABISCOS E ANOTAÇÕES MANUAIS
+   ============================================================ */
+
+.handwriting {
+  font-family: 'Special Elite', cursive;
+  position: absolute;
+  pointer-events: none;
+  z-index: 8;
+  transform-origin: center;
+}
+
+/* ============================================================
+   DIVISOR — LINHA HORIZONTAL COM TAPE
+   ============================================================ */
+
+.tape {
+  position: absolute;
+  background: rgba(240, 220, 160, 0.55);
+  height: 22px;
+  width: 70px;
+  transform-origin: center;
+  pointer-events: none;
+  backdrop-filter: blur(1px);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+}
+
+/* ============================================================
+   PÁGINA PRINCIPAL — MURAL INTERNO
+   ============================================================ */
+
+#main-page {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: #0a0906;
+  overflow: hidden;
+}
+
+#main-page.active {
+  display: block;
+}
+
+/* Fundo do quadro investigativo interno */
+.board-inner {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 70% at 50% 35%, rgba(50,35,15,0.4) 0%, transparent 65%),
+    linear-gradient(180deg, #0e0c09 0%, #12100b 100%);
+}
+
+.board-inner::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      transparent 0px,
+      transparent 4px,
+      rgba(255,255,255,0.006) 4px,
+      rgba(255,255,255,0.006) 5px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent 0px,
+      transparent 4px,
+      rgba(255,255,255,0.006) 4px,
+      rgba(255,255,255,0.006) 5px
+    );
+}
+
+/* Luz central — interrogatório */
+.board-lamp {
+  position: absolute;
+  top: -100px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 1200px;
+  height: 900px;
+  background: radial-gradient(
+    ellipse 50% 60% at 50% 0%,
+    rgba(255, 210, 120, 0.14) 0%,
+    rgba(255, 180, 60, 0.05) 40%,
+    transparent 70%
+  );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Vinheta interna */
+.board-vignette {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse 110% 110% at 50% 50%,
+    transparent 20%,
+    rgba(0,0,0,0.4) 60%,
+    rgba(0,0,0,0.88) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+/* Canvas SVG para fios vermelhos internos */
+#inner-string-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Área scrollável do mural interno */
+.mural-scroll {
+  position: absolute;
+  inset: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  z-index: 6;
+  padding: 0;
+}
+
+.mural-inner {
+  position: relative;
+  width: 100%;
+  min-height: 200vh;
+}
+
+/* ============================================================
+   HEADER DO MURAL INTERNO
+   ============================================================ */
+
+.mural-header {
+  position: sticky;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding: 12px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(180deg, rgba(8,7,5,0.95) 0%, rgba(8,7,5,0.0) 100%);
+  pointer-events: none;
+}
+
+.header-case {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 4px;
+  color: rgba(180,150,80,0.7);
+  text-transform: uppercase;
+}
+
+.header-title {
+  font-family: 'Oswald', sans-serif;
+  font-size: 14px;
+  letter-spacing: 6px;
+  color: rgba(240,220,160,0.8);
+  text-transform: uppercase;
+}
+
+.btn-voltar {
+  font-family: 'Courier Prime', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: rgba(192,57,43,0.8);
+  background: none;
+  border: 1px solid rgba(192,57,43,0.3);
+  padding: 5px 12px;
+  cursor: pointer;
+  text-transform: uppercase;
+  pointer-events: all;
+  transition: all 0.2s;
+}
+
+.btn-voltar:hover {
+  border-color: rgba(192,57,43,0.8);
+  color: rgba(240,80,60,1);
+}
+
+/* ============================================================
+   CARDS DE GRUPOS — ESTILO MURAL
+   ============================================================ */
+
+.grupo-card {
+  position: absolute;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  z-index: 10;
+}
+
+.grupo-card:hover {
+  z-index: 50;
+}
+
+/* Ficha policial */
+.ficha-card {
+  background: var(--paper-old);
+  width: 200px;
+  box-shadow:
+    3px 6px 15px rgba(0,0,0,0.6),
+    8px 12px 35px rgba(0,0,0,0.4);
+  position: relative;
+}
+
+.ficha-card:hover {
+  transform: scale(1.08) !important;
+  box-shadow:
+    6px 10px 25px rgba(0,0,0,0.8),
+    15px 20px 50px rgba(0,0,0,0.5);
+  filter: brightness(1.08);
+}
+
+.ficha-header {
+  background: #1a1008;
+  color: #c8a840;
+  font-family: 'Oswald', sans-serif;
+  font-size: 8px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 6px 10px;
+  display: flex;
+  justify-content: space-between;
+}
+
+.ficha-photo-area {
+  display: flex;
+  gap: 10px;
+  padding: 10px;
+  align-items: flex-start;
+}
+
+.ficha-img {
+  width: 64px;
+  height: 80px;
+  object-fit: cover;
+  object-position: top;
+  background: #2a2a2a;
+  border: 1px solid #555;
+  flex-shrink: 0;
+  filter: grayscale(40%);
+  /* Placeholder visual */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  color: #555;
+}
+
+.ficha-info {
+  flex: 1;
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  color: var(--ink-dark);
+  line-height: 1.8;
+}
+
+.ficha-info strong {
+  font-size: 10px;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.ficha-tema {
+  padding: 0 10px 8px;
+  font-family: 'Special Elite', cursive;
+  font-size: 11px;
+  color: var(--ink-dark);
+  border-top: 1px solid rgba(0,0,0,0.15);
+  padding-top: 8px;
+  line-height: 1.4;
+}
+
+.ficha-intro {
+  padding: 0 10px 10px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  color: var(--ink-faded);
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.ficha-btn {
+  display: block;
+  width: 100%;
+  background: #1a1008;
+  color: #c8a840;
+  border: none;
+  font-family: 'Oswald', sans-serif;
+  font-size: 9px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 8px;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s;
+}
+
+.ficha-btn:hover {
+  background: #2d1e0a;
+}
+
+/* Número de arquivo no canto */
+.arquivo-num {
+  position: absolute;
+  top: 6px;
+  right: 10px;
+  font-family: 'Courier Prime', monospace;
+  font-size: 8px;
+  color: rgba(200,168,64,0.7);
+  letter-spacing: 1px;
+}
+
+/* ============================================================
+   IMPRESSÃO DIGITAL SVG
+   ============================================================ */
+
+.fingerprint-bg {
+  position: absolute;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 3;
+}
+
+/* ============================================================
+   MODAL DE ARQUIVO CONFIDENCIAL
+   ============================================================ */
+
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.88);
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(3px);
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-arquivo {
+  background: var(--paper-old);
+  width: min(700px, 92vw);
+  max-height: 88vh;
+  overflow-y: auto;
+  position: relative;
+  box-shadow:
+    0 20px 60px rgba(0,0,0,0.9),
+    0 0 0 1px rgba(0,0,0,0.3);
+  animation: modalIn 0.35s cubic-bezier(0.34, 1.4, 0.64, 1);
+}
+
+@keyframes modalIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) rotate(-1deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+.modal-topo {
+  background: #1a1008;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal-classificacao {
+  font-family: 'Oswald', sans-serif;
+  font-size: 10px;
+  letter-spacing: 4px;
+  color: #c8a840;
+  text-transform: uppercase;
+}
+
+.modal-codigo {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  color: rgba(200,168,64,0.6);
+}
+
+.modal-fechar {
+  position: absolute;
+  top: 12px;
+  right: 16px;
+  background: none;
+  border: none;
+  color: rgba(200,168,64,0.7);
+  font-size: 20px;
+  cursor: pointer;
+  font-family: monospace;
+  line-height: 1;
+  transition: color 0.2s;
+}
+
+.modal-fechar:hover {
+  color: #c0392b;
+}
+
+.modal-body {
+  padding: 28px 32px;
+  position: relative;
+}
+
+.modal-body::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 27px,
+    rgba(0,0,0,0.06) 27px,
+    rgba(0,0,0,0.06) 28px
+  );
+  pointer-events: none;
+}
+
+.modal-dupla-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid rgba(0,0,0,0.15);
+  position: relative;
+}
+
+.modal-foto {
+  width: 90px;
+  height: 110px;
+  object-fit: cover;
+  object-position: top;
+  background: #2a2a2a;
+  border: 2px solid rgba(0,0,0,0.2);
+  flex-shrink: 0;
+  filter: grayscale(30%);
+}
+
+.modal-foto-placeholder {
+  width: 90px;
+  height: 110px;
+  background: #2a2020;
+  border: 2px solid rgba(0,0,0,0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(200,168,64,0.3);
+  font-size: 32px;
+  flex-shrink: 0;
+}
+
+.modal-meta {
+  flex: 1;
+}
+
+.modal-tipo {
+  font-family: 'Courier Prime', monospace;
+  font-size: 9px;
+  letter-spacing: 3px;
+  color: var(--red-string);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.modal-dupla-nome {
+  font-family: 'Oswald', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  color: #0d0905;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.modal-tema-titulo {
+  font-family: 'Special Elite', cursive;
+  font-size: 14px;
+  color: #3d2b0a;
+  margin-bottom: 12px;
+}
+
+.modal-stamp-conf {
+  position: absolute;
+  top: 0;
+  right: 0;
+  border: 2px solid rgba(192,57,43,0.7);
+  color: rgba(192,57,43,0.7);
+  font-family: 'Oswald', sans-serif;
+  font-weight: 700;
+  font-size: 10px;
+  letter-spacing: 3px;
+  padding: 3px 8px;
+  transform: rotate(8deg);
+}
+
+.modal-content {
+  font-family: 'Courier Prime', monospace;
+  font-size: 12px;
+  color: #2a1a05;
+  line-height: 2;
+  position: relative;
+  z-index: 1;
+}
+
+.modal-content p {
+  margin-bottom: 14px;
+}
+
+.modal-content ul {
+  margin: 10px 0 14px 20px;
+  font-size: 11px;
+}
+
+.modal-content li {
+  margin-bottom: 6px;
+}
+
+.modal-content strong {
+  color: #0d0905;
+  font-weight: 700;
+}
+
+.modal-rodape {
+  background: rgba(0,0,0,0.05);
+  padding: 12px 32px;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Courier Prime', monospace;
+  font-size: 8px;
+  color: rgba(60,40,10,0.5);
+  letter-spacing: 2px;
+}
+
+/* ============================================================
+   IMPRESSÕES DIGITAIS — DECORATIVAS
+   ============================================================ */
+
+.deco-fingerprint {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0.07;
+  z-index: 3;
+}
+
+/* ============================================================
+   ANIMAÇÕES
+   ============================================================ */
+
+@keyframes fadeInBoard {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes flickerIn {
+  0% { opacity: 0; }
+  20% { opacity: 0.8; }
+  40% { opacity: 0.3; }
+  60% { opacity: 0.9; }
+  80% { opacity: 0.5; }
+  100% { opacity: 1; }
+}
+
+.page-transition {
+  animation: fadeInBoard 0.8s ease;
+}
+
+/* ============================================================
+   SCROLLBAR CUSTOMIZADA
+   ============================================================ */
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(0,0,0,0.3);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(192,57,43,0.4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(192,57,43,0.7);
+}
+
+/* ============================================================
+   RESPONSIVIDADE
+   ============================================================ */
+
+@media (max-width: 768px) {
+  .central-document {
+    width: 90vw;
+    padding: 24px 20px 32px;
+  }
+
+  .central-document h1 {
+    font-size: 30px;
+  }
+
+  .modal-arquivo {
+    width: 95vw;
+    max-height: 92vh;
+  }
+
+  .modal-body {
+    padding: 20px;
+  }
+
+  .mural-header {
+    padding: 10px 16px;
+  }
+
+  .header-title {
+    font-size: 11px;
+    letter-spacing: 3px;
+  }
+
+  .ficha-card {
+    width: 160px;
+  }
+
+  .modal-dupla-nome {
+    font-size: 20px;
+  }
+}
+
+@media (max-width: 480px) {
+  .central-document h1 {
+    font-size: 26px;
+  }
+
+  .btn-iniciar {
+    font-size: 12px;
+    padding: 12px 20px;
+    letter-spacing: 2px;
+  }
+}

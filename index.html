@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Investigação Criminal — Feira Científica 2025</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ============================================================
+       PÁGINA INICIAL — MURAL INVESTIGATIVO DE ENTRADA
+       ============================================================ -->
+  <div id="landing">
+
+    <!-- Textura do fundo escuro -->
+    <div class="board-texture"></div>
+
+    <!-- Luz de interrogatório vinda de cima -->
+    <div class="interrogation-light"></div>
+
+    <!-- Vinheta nas bordas -->
+    <div class="vignette"></div>
+
+    <!-- Ruído de filme -->
+    <div class="film-grain"></div>
+
+    <!-- Impressão digital decorativa de fundo -->
+    <svg class="deco-fingerprint" style="position:absolute;left:10%;top:20%;width:200px;opacity:0.06;"
+         viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="50" cy="50" rx="40" ry="45" stroke="#fff" stroke-width="1.2"/>
+      <ellipse cx="50" cy="50" rx="32" ry="37" stroke="#fff" stroke-width="1"/>
+      <ellipse cx="50" cy="50" rx="24" ry="29" stroke="#fff" stroke-width="1"/>
+      <ellipse cx="50" cy="50" rx="16" ry="21" stroke="#fff" stroke-width="1"/>
+      <ellipse cx="50" cy="50" rx="8"  ry="13" stroke="#fff" stroke-width="1"/>
+      <line x1="50" y1="5" x2="50" y2="20" stroke="#fff" stroke-width="1"/>
+      <line x1="10" y1="50" x2="25" y2="50" stroke="#fff" stroke-width="1"/>
+    </svg>
+
+    <svg class="deco-fingerprint" style="position:absolute;right:8%;bottom:25%;width:180px;opacity:0.05;"
+         viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="50" cy="50" rx="40" ry="45" stroke="#fff" stroke-width="1.2"/>
+      <ellipse cx="50" cy="50" rx="32" ry="37" stroke="#fff" stroke-width="1"/>
+      <ellipse cx="50" cy="50" rx="24" ry="29" stroke="#fff" stroke-width="1"/>
+      <ellipse cx="50" cy="50" rx="16" ry="21" stroke="#fff" stroke-width="1"/>
+      <ellipse cx="50" cy="50" rx="8"  ry="13" stroke="#fff" stroke-width="1"/>
+    </svg>
+
+    <!-- Canvas SVG para fios vermelhos -->
+    <svg id="string-canvas"
+         xmlns="http://www.w3.org/2000/svg"
+         style="position:absolute;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;">
+    </svg>
+
+    <!-- Container principal do mural -->
+    <div class="mural-container">
+      <!-- Os elementos são inseridos pelo JavaScript -->
+    </div>
+
+  </div><!-- #landing -->
+
+
+  <!-- ============================================================
+       PÁGINA PRINCIPAL — QUADRO INVESTIGATIVO DOS GRUPOS
+       ============================================================ -->
+  <div id="main-page">
+
+    <!-- Fundo do quadro -->
+    <div class="board-inner"></div>
+
+    <!-- Luz central -->
+    <div class="board-lamp"></div>
+
+    <!-- Vinheta -->
+    <div class="board-vignette"></div>
+
+    <!-- Ruído de filme -->
+    <div class="film-grain"></div>
+
+    <!-- Impressões digitais decorativas de fundo -->
+    <svg class="deco-fingerprint" style="position:fixed;left:2%;top:15%;width:250px;opacity:0.04;z-index:3;"
+         viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="50" cy="50" rx="40" ry="45" stroke="#fff" stroke-width="1"/>
+      <ellipse cx="50" cy="50" rx="32" ry="37" stroke="#fff" stroke-width="1"/>
+      <ellipse cx="50" cy="50" rx="24" ry="29" stroke="#fff" stroke-width="1"/>
+      <ellipse cx="50" cy="50" rx="16" ry="21" stroke="#fff" stroke-width="1"/>
+      <ellipse cx="50" cy="50" rx="8"  ry="13" stroke="#fff" stroke-width="1"/>
+    </svg>
+
+    <svg class="deco-fingerprint" style="position:fixed;right:3%;bottom:20%;width:220px;opacity:0.04;z-index:3;"
+         viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <ellipse cx="50" cy="50" rx="40" ry="45" stroke="#fff" stroke-width="1"/>
+      <ellipse cx="50" cy="50" rx="32" ry="37" stroke="#fff" stroke-width="1"/>
+      <ellipse cx="50" cy="50" rx="24" ry="29" stroke="#fff" stroke-width="1"/>
+      <ellipse cx="50" cy="50" rx="16" ry="21" stroke="#fff" stroke-width="1"/>
+    </svg>
+
+    <!-- Canvas SVG para fios vermelhos internos (fixo, sem scroll) -->
+    <svg id="inner-string-canvas"
+         xmlns="http://www.w3.org/2000/svg"
+         style="position:fixed;inset:0;width:100%;height:100%;z-index:5;pointer-events:none;">
+    </svg>
+
+    <!-- Header fixo -->
+    <div class="mural-header" style="z-index:40;position:fixed;">
+      <div class="header-case">Caso Nº 2025-FC-001</div>
+      <div class="header-title">Investigação Criminal</div>
+      <button class="btn-voltar" id="btn-voltar">← VOLTAR</button>
+    </div>
+
+    <!-- Área com scroll para o mural de grupos -->
+    <div class="mural-scroll" style="padding-top:56px;">
+      <div class="mural-inner" id="mural-inner">
+        <!-- Os grupos são inseridos pelo JavaScript -->
+      </div>
+    </div>
+
+  </div><!-- #main-page -->
+
+
+  <!-- ============================================================
+       MODAL — ARQUIVO CONFIDENCIAL COMPLETO
+       ============================================================ -->
+  <div class="modal-overlay" id="modal-overlay">
+    <div class="modal-arquivo" role="dialog" aria-modal="true">
+
+      <!-- Topo do arquivo -->
+      <div class="modal-topo">
+        <div>
+          <div class="modal-classificacao">⚠ ARQUIVO CONFIDENCIAL</div>
+          <div class="modal-codigo" id="modal-codigo">ARQUIVO-001</div>
+        </div>
+        <button class="modal-fechar" id="btn-fechar-modal" aria-label="Fechar">✕</button>
+      </div>
+
+      <!-- Corpo do arquivo -->
+      <div class="modal-body">
+        <!-- Linha pautada de fundo (via CSS ::before) -->
+
+        <!-- Cabeçalho da dupla -->
+        <div class="modal-dupla-header">
+
+          <!-- Foto da dupla -->
+          <!-- Substitua o src pela foto real: ex. assets/alana-laura.jpg -->
+          <img
+            class="modal-foto"
+            id="modal-foto"
+            src=""
+            alt="Foto da dupla"
+          >
+          <div class="modal-foto-placeholder" id="modal-foto-placeholder" style="display:flex;">
+            👤
+          </div>
+
+          <div class="modal-meta">
+            <div class="modal-tipo" id="modal-tipo">FICHA POLICIAL</div>
+            <div class="modal-dupla-nome" id="modal-nome">DUPLA</div>
+            <div class="modal-tema-titulo" id="modal-tema">Tema</div>
+            <div style="font-family:'Courier Prime',monospace;font-size:9px;color:#8a6a30;letter-spacing:2px;">
+              UNIDADE FORENSE · FEIRA CIENTÍFICA 2025
+            </div>
+          </div>
+
+          <div class="modal-stamp-conf">CONFIDENCIAL</div>
+        </div>
+
+        <!-- Conteúdo do grupo -->
+        <div class="modal-content" id="modal-body-content">
+          <!-- Preenchido pelo JavaScript com o conteúdo de cada grupo -->
+        </div>
+
+      </div><!-- .modal-body -->
+
+      <!-- Rodapé do arquivo -->
+      <div class="modal-rodape" id="modal-rodape">
+        <span>CASO 2025-FC-001</span>
+        <span>ARQUIVO</span>
+        <span>CLASSIFICADO</span>
+      </div>
+
+    </div><!-- .modal-arquivo -->
+  </div><!-- #modal-overlay -->
+
+
+  <!-- ============================================================
+       SCRIPTS
+       ============================================================ -->
+
+  <!-- Dados dos grupos — edite em data.js -->
+  <script src="data.js"></script>
+
+  <!-- Script principal -->
+  <script src="script.js"></script>
+
+</body>
+</html>
